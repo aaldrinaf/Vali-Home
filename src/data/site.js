@@ -13,10 +13,8 @@
 // Vendose `false` pasi të jenë futur të dhënat reale.
 export const SHOW_PLACEHOLDER_TAGS = true;
 
-// Imazhet: fotografi ilustruese nga Unsplash (licencë falas për përdorim komercial).
-// Zëvendësoji me fotografitë origjinale të VALI HOME kur të jenë gati.
-const unsplash = (id, w = 1600) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
+// Të gjitha fotografitë janë të VALI HOME – në public/images/ (të optimizuara për web, pa të dhëna EXIF).
+const img = (path) => `images/${path}`;
 
 export const company = {
   name: 'VALI HOME',
@@ -51,25 +49,28 @@ export const navigation = [
     label: 'Tepihë',
     href: '#kategorite',
     children: [
-      { label: 'Tepihë modernë', href: '#produktet' },
-      { label: 'Tepihë klasikë', href: '#produktet' },
-      { label: 'Tepihë për sallon', href: '#ambientet' },
-      { label: 'Tepihë për korridor', href: '#ambientet' },
+      { label: 'Koleksioni Luxora', href: '#produktet' },
+      { label: 'Koleksioni Amore', href: '#produktet' },
+      { label: 'Koleksioni Forma', href: '#produktet' },
+      { label: 'Koleksioni Nazende', href: '#produktet' },
+      { label: 'Koleksioni Ecoloop', href: '#produktet' },
+      { label: 'Tepihë banjoje', href: '#produktet' },
     ],
   },
   {
     label: 'Perde',
     href: '#kategorite',
     children: [
-      { label: 'Perde dekorative', href: '#produktet' },
-      { label: 'Perde të tejdukshme', href: '#produktet' },
-      { label: 'Perde blackout', href: '#produktet' },
+      { label: 'Perde tyl', href: '#produktet' },
+      { label: 'Perde të trasha', href: '#produktet' },
+      { label: 'Roleta zebra', href: '#produktet' },
+      { label: 'Roleta vertikale', href: '#produktet' },
       { label: 'Perde me porosi', href: '#kontakti' },
     ],
   },
   { label: 'Inspirim', href: '#inspirim' },
   { label: 'Projekte', href: '#projekte' },
-  { label: 'Pse ne', href: '#pse-vali-home' },
+  { label: 'Rreth nesh', href: 'about.html', page: 'about' },
   { label: 'Kontakti', href: '#kontakti' },
 ];
 
@@ -79,19 +80,11 @@ export const hero = {
   text: 'Tepihë dhe perde të përzgjedhura për ambiente të ngrohta, elegante dhe plot karakter.',
   primaryCta: { label: 'Shiko tepihët', href: '#kategorite' },
   secondaryCta: { label: 'Shiko perdet', href: '#kategorite' },
-  slides: [
-    {
-      image: unsplash('photo-1618221195710-dd6b41faaea6', 2000),
-      alt: 'Sallon i ndritshëm me divan në tone neutrale dhe tepih të butë',
-    },
-    {
-      image: unsplash('photo-1600607687939-ce8a6c25118c', 2000),
-      alt: 'Sallon modern me dritë natyrale dhe tepih në tone neutrale',
-    },
-    {
-      image: unsplash('photo-1600210492486-724fe5c67fb0', 2000),
-      alt: 'Ambient i ndritshëm me tepih të butë dhe dritë dielli',
-    },
+  images: [
+    { image: img('ambiente/hero-1.jpg'), alt: 'Tepih Nazende në një sallon të ngrohtë' },
+    { image: img('ambiente/hero-2.jpg'), alt: 'Perde tyl e bardhë e vendosur nga VALI HOME' },
+    { image: img('ambiente/hero-3.jpg'), alt: 'Tepih Luxora me forma organike, parë nga lart' },
+    { image: img('ambiente/hero-4.jpg'), alt: 'Perde jeshile të trasha me tyl dhe jastëkë' },
   ],
 };
 
@@ -99,248 +92,148 @@ export const categories = [
   {
     id: 'tepihe',
     title: 'Tepihë',
-    text: 'Zbulo tepihë për çdo ambient të shtëpisë. Eksploro modele, ngjyra dhe madhësi për stilin që i përshtatet hapësirës tënde.',
-    image: unsplash('photo-1600166898405-da9535204843', 1200),
-    alt: 'Tepih me teksturë të butë në një sallon modern',
+    text: 'Koleksione tepihësh modernë dhe klasikë për çdo ambient të shtëpisë – nga salloni te banjoja.',
+    images: [
+      { image: img('ambiente/kat-tepih-1.jpg'), alt: 'Tepih Luxora me motive leopardi' },
+      { image: img('ambiente/kat-tepih-2.jpg'), alt: 'Tepih Luxora me rrathë' },
+      { image: img('ambiente/kat-tepih-3.jpg'), alt: 'Tepih Modern i mbështjellë' },
+      { image: img('ambiente/kat-tepih-4.jpg'), alt: 'Tepih Ecoloop' },
+    ],
     href: '#produktet',
     cta: 'Eksploro tepihët',
-    tags: ['Modernë', 'Klasikë', 'Minimalistë', 'Runner'],
+    tags: ['Luxora', 'Nisantas', 'Forma', 'Amore', 'Nazende', 'Humayun', 'Ecoloop', 'Modern', 'Tuana', 'Ipekçe'],
   },
   {
     id: 'perde',
-    title: 'Perde',
-    text: 'Zbulo perde dekorative dhe funksionale. Gjej materiale, ngjyra dhe stile që plotësojnë pamjen e ambientit tënd.',
-    image: unsplash('photo-1493809842364-78817add7ffb', 1200),
-    alt: 'Perde të lehta që filtrojnë dritën natyrale në një dhomë',
+    title: 'Perde & roleta',
+    text: 'Perde tyl dhe perde të trasha që i qepim sipas masave dhe i montojmë vetë, si dhe roleta zebra e vertikale.',
+    images: [
+      { image: img('ambiente/kat-perde-1.jpg'), alt: 'Perde jeshile kadife me tyl' },
+      { image: img('ambiente/kat-perde-2.jpg'), alt: 'Pëlhurë perdeje me teksturë' },
+      { image: img('ambiente/kat-perde-3.jpg'), alt: 'Perde në ngjyra të ndryshme' },
+      { image: img('ambiente/kat-perde-4.jpg'), alt: 'Perde dekorative me tyl të qëndisur' },
+    ],
     href: '#produktet',
     cta: 'Eksploro perdet',
-    tags: ['Dekorative', 'Të tejdukshme', 'Blackout', 'Me porosi'],
+    tags: ['Tyl', 'Perde të trasha', 'Roleta zebra', 'Roleta vertikale', 'Me porosi'],
   },
 ];
 
 /**
- * Produktet e përzgjedhura – SHEMBUJ PLACEHOLDER.
- * Struktura ndjek modelin nga dokumenti 05 (id, slug, name, category, ...).
- * Materiali, madhësia dhe çmimi lihen bosh deri sa të jepen nga VALI HOME.
+ * Produktet e përzgjedhura – produkte reale të VALI HOME (nga Facebook).
+ * Struktura ndjek modelin nga dokumenti 05. Materiali, madhësia dhe çmimi
+ * nuk shfaqen derisa të jepen nga VALI HOME ("Kërko ofertë").
  */
+const product = (id, slug, name, category, collection, alt) => ({
+  id,
+  slug,
+  name,
+  category,
+  collection,
+  image: img(`produkte/${slug}.jpg`),
+  alt,
+});
+
 export const featuredProducts = [
-  {
-    id: 1,
-    slug: 'tepih-modern-beige',
-    name: 'Tepih modern beige',
-    category: 'tepih',
-    style: 'Modern',
-    colour: ['#D8C8B5', '#F5F1E8'],
-    colourLabel: 'Beige',
-    room: ['Sallon'],
-    image: unsplash('photo-1616486338812-3dadae4b4ace', 900),
-    alt: 'Tepih në tone beige në një sallon minimalist',
-    placeholder: true,
-  },
-  {
-    id: 2,
-    slug: 'perde-e-tejdukshme-e-bardhe',
-    name: 'Perde e tejdukshme',
-    category: 'perde',
-    style: 'Minimalist',
-    colour: ['#FFFFFF', '#EFEAE0'],
-    colourLabel: 'E bardhë',
-    room: ['Sallon', 'Dhomë gjumi'],
-    image: unsplash('photo-1505693416388-ac5ce068fe85', 900),
-    alt: 'Perde e bardhë e tejdukshme pranë dritares',
-    placeholder: true,
-  },
-  {
-    id: 3,
-    slug: 'tepih-klasik',
-    name: 'Tepih klasik',
-    category: 'tepih',
-    style: 'Klasik',
-    colour: ['#8A7968', '#A47C55'],
-    colourLabel: 'Taupe / Bronz',
-    room: ['Sallon', 'Korridor'],
-    image: unsplash('photo-1615529182904-14819c35db37', 900),
-    alt: 'Tepih me motive klasike në një ambient të ngrohtë',
-    placeholder: true,
-  },
-  {
-    id: 4,
-    slug: 'perde-blackout',
-    name: 'Perde blackout',
-    category: 'perde',
-    style: 'Modern',
-    colour: ['#292724', '#5B544C'],
-    colourLabel: 'Antracit',
-    room: ['Dhomë gjumi'],
-    image: unsplash('photo-1540518614846-7eded433c457', 900),
-    alt: 'Dhomë gjumi me perde të errëta',
-    placeholder: true,
-  },
-  {
-    id: 5,
-    slug: 'tepih-minimalist',
-    name: 'Tepih minimalist',
-    category: 'tepih',
-    style: 'Minimalist',
-    colour: ['#EFEAE0', '#BFB2A1'],
-    colourLabel: 'Krem',
-    room: ['Dhomë gjumi', 'Zyrë'],
-    image: unsplash('photo-1600121848594-d8644e57abab', 900),
-    alt: 'Tepih i thjeshtë në tone krem',
-    placeholder: true,
-  },
-  {
-    id: 6,
-    slug: 'perde-dekorative',
-    name: 'Perde dekorative',
-    category: 'perde',
-    style: 'Elegant',
-    colour: ['#C9B79C', '#A47C55'],
-    colourLabel: 'Bezhë e artë',
-    room: ['Sallon'],
-    image: unsplash('photo-1522708323590-d24dbb6b0267', 900),
-    alt: 'Perde të gjata pranë dritares në një ambient elegant',
-    placeholder: true,
-  },
+  product(1, 'tepih-luxora', 'Tepih Luxora', 'tepih', 'Luxora', 'Tepih Luxora me forma organike në një sallon të ndritshëm'),
+  product(2, 'tepih-amore', 'Tepih Amore', 'tepih', 'Amore', 'Tepih Amore me vija organike në tone gri'),
+  product(3, 'tepih-forma', 'Tepih Forma', 'tepih', 'Forma', 'Tepih Forma në tone të çelëta krem'),
+  product(4, 'tepih-nazende', 'Tepih Nazende', 'tepih', 'Nazende', 'Tepih Nazende në tone krem me bordurë'),
+  product(5, 'tepih-modern', 'Tepih Modern', 'tepih', 'Modern', 'Tepih Modern në tone gri dhe portokalli'),
+  product(6, 'tepih-ecoloop', 'Tepih Ecoloop', 'tepih', 'Ecoloop', 'Tepih Ecoloop në tone natyrale bezhë'),
+  product(7, 'tepih-banjo-ipekce', 'Tepih banjoje Ipekçe', 'tepih', 'Ipekçe Home', 'Tepihë banjoje Ipekçe në disa ngjyra'),
+  product(8, 'jastek-terra', 'Jastëk Terra', 'jastek', 'Terra', 'Jastëkë dekorativë Terra në jeshile, bezhë dhe gri'),
+  product(9, 'perde-tyl', 'Perde tyl', 'perde', null, 'Perde tyl e bardhë në një dhomë'),
+  product(10, 'perde-te-trasha', 'Perde të trasha', 'perde', null, 'Perde të trasha bezhë të kombinuara me tyl të bardhë'),
+  product(11, 'roleta-zebra', 'Roleta zebra', 'roleta', null, 'Roleta zebra gri në një zyrë'),
+  product(12, 'roleta-vertikale', 'Roleta vertikale', 'roleta', null, 'Roleta vertikale bezhë në një zyrë'),
 ];
+
+export const categoryLabels = {
+  tepih: 'Tepih',
+  perde: 'Perde',
+  roleta: 'Roleta',
+  jastek: 'Jastëk',
+};
 
 export const productFilters = [
   { id: 'all', label: 'Të gjitha' },
   { id: 'tepih', label: 'Tepihë' },
   { id: 'perde', label: 'Perde' },
+  { id: 'roleta', label: 'Roleta' },
+  { id: 'jastek', label: 'Jastëkë' },
 ];
 
 /** Seksioni inspirues: "Shop the look" + "Zgjedh sipas ambientit". */
 export const inspiration = {
-  eyebrow: 'Inspirim për enterier',
+  eyebrow: 'Punime reale',
   title: 'Gjej stilin për hapësirën tënde',
-  text: 'Kombinimi i duhur i tepihut dhe perdes e transformon një dhomë. Kliko pikat në fotografi për të parë produktet në ambient.',
+  text: 'Këto fotografi janë bërë në ambiente reale, pas vendosjes së perdeve dhe tepihëve nga VALI HOME. Kliko pikën në fotografi për të parë produktin.',
+  roomsTitle: 'Sipas ambientit',
+  roomsText: 'Perde dhe roleta të vendosura nga ne në shtëpi, zyre dhe lokale.',
+  badge: 'Pas vendosjes',
   look: {
-    image: unsplash('photo-1616594039964-ae9021a400a0', 1800),
-    alt: 'Dhomë gjumi me tepih me motive gjeometrike dhe perde të gjata',
-    hotspots: [
-      { id: 'h1', x: 24, y: 86, productId: 5 },
-      { id: 'h2', x: 90, y: 40, productId: 6 },
-    ],
+    image: img('ambiente/look.jpg'),
+    alt: 'Sallon me perde tyl dhe tepih, pas vendosjes nga VALI HOME',
+    hotspots: [{ id: 'h1', x: 48, y: 24, productId: 9 }],
   },
   rooms: [
-    {
-      id: 'sallon',
-      label: 'Sallon',
-      image: unsplash('photo-1556228453-efd6c1ff04f6', 900),
-      alt: 'Sallon i ngrohtë dhe i ndritshëm',
-    },
-    {
-      id: 'dhome-gjumi',
-      label: 'Dhomë gjumi',
-      image: unsplash('photo-1631049307264-da0ec9d70304', 900),
-      alt: 'Dhomë gjumi e qetë me tekstile të buta',
-    },
-    {
-      id: 'korridor',
-      label: 'Korridor',
-      image: unsplash('photo-1560448204-e02f11c3d0e2', 900),
-      alt: 'Hapësirë e hapur dhe e ndriçuar me dekor minimalist',
-    },
-    {
-      id: 'zyre',
-      label: 'Zyrë',
-      image: unsplash('photo-1524758631624-e2822e304c36', 900),
-      alt: 'Zyrë moderne me dritë natyrale',
-    },
+    { id: 'sallon', label: 'Sallon', image: img('ambiente/dhoma-sallon.jpg'), alt: 'Dhomë ndenjjeje me perde tyl të vendosura nga VALI HOME' },
+    { id: 'zyre', label: 'Zyrë', image: img('ambiente/dhoma-zyre.jpg'), alt: 'Zyrë me perde tyl të vendosura nga VALI HOME' },
+    { id: 'lokal', label: 'Lokal', image: img('ambiente/dhoma-lokal.jpg'), alt: 'Lokal me roleta zebra të vendosura nga VALI HOME' },
+    { id: 'shkolle', label: 'Shkollë', image: img('ambiente/dhoma-shkolle.jpg'), alt: 'Klasë me perde të vendosura nga VALI HOME' },
   ],
 };
 
-/**
- * "Pse VALI HOME?" – PLACEHOLDER.
- * Mbaj vetëm pikat që VALI HOME i ofron realisht (shih listën e pyetjeve).
- */
+/** "Pse VALI HOME?" – shërbime të konfirmuara nga VALI HOME. */
 export const whyUs = {
   eyebrow: 'Pse VALI HOME?',
   title: 'Më shumë se një dyqan – një partner për shtëpinë tënde',
-  text: '[Një fjali për qasjen e VALI HOME ndaj klientëve – plotëso me tekstin tuaj.]',
+  text: 'Nga zgjedhja e tepihut deri te matja, qepja dhe montimi i perdeve – kujdesemi për gjithçka.',
   items: [
     {
       icon: 'swatch',
-      title: 'Përzgjedhje e kujdesshme',
-      text: 'Tepihë dhe perde të zgjedhura për cilësi, stil dhe jetëgjatësi.',
-      placeholder: true,
-    },
-    {
-      icon: 'ruler',
-      title: 'Matje në vend',
-      text: '[Konfirmo: a ofroni matje në shtëpi/objekt?]',
-      placeholder: true,
+      title: 'Koleksione të shumta',
+      text: 'Nga Luxora e Nisantas te Humayun dhe Ecoloop – tepihë modernë dhe klasikë, perde, roleta dhe jastëkë dekorativë.',
+      placeholder: false,
     },
     {
       icon: 'needle',
       title: 'Perde me porosi',
-      text: '[Konfirmo: a qepni dhe përshtatni perde sipas masave?]',
-      placeholder: true,
+      text: 'Vijmë në shtëpi për t’i marrë masat dhe i qepim vetë perdet sipas tyre.',
+      placeholder: false,
+    },
+    {
+      icon: 'ruler',
+      title: 'Montim',
+      text: 'Perdet dhe roletat i montojmë ne – ju i gjeni gati në vend.',
+      placeholder: false,
     },
     {
       icon: 'chat',
       title: 'Këshillim personal',
-      text: '[Konfirmo: a ofroni këshillim për ngjyra, materiale dhe kombinime?]',
-      placeholder: true,
+      text: 'Ju ndihmojmë të zgjidhni ngjyrat, materialet dhe kombinimet e duhura për ambientin tuaj.',
+      placeholder: false,
     },
   ],
 };
 
-/** Galeria e projekteve – fotografi ilustruese deri sa të vijnë projektet reale. */
+/** Galeria e projekteve – punime reale të VALI HOME (nga Facebook). */
+const project = (id, file, title, room, alt) => ({ id, title, room, image: img(`projekte/${file}.jpg`), alt });
+
 export const projects = {
   eyebrow: 'Projektet tona',
   title: 'Ambiente të realizuara',
-  text: 'Një përzgjedhje projektesh ku tepihët dhe perdet bëjnë diferencën. [Zëvendëso me projektet reale të VALI HOME.]',
+  text: 'Disa nga perdet dhe roletat e vendosura nga VALI HOME në shtëpi, zyre dhe objekte.',
   items: [
-    {
-      id: 'p1',
-      title: '[Projekti 1]',
-      room: 'Ngrënie',
-      image: unsplash('photo-1617806118233-18e1de247200', 1400),
-      alt: 'Ambient ngrënieje me tepih dhe perde në tone të çelëta',
-      size: 'tall',
-    },
-    {
-      id: 'p2',
-      title: '[Projekti 2]',
-      room: 'Sallon',
-      image: unsplash('photo-1502672260266-1c1ef2d93688', 1400),
-      alt: 'Sallon i ndritshëm me bimë dhe tepih të çelët',
-      size: 'wide',
-    },
-    {
-      id: 'p3',
-      title: '[Projekti 3]',
-      room: 'Sallon',
-      image: unsplash('photo-1505691938895-1758d7feb511', 1400),
-      alt: 'Sallon me jastëkë dekorativë dhe pikturë',
-      size: 'normal',
-    },
-    {
-      id: 'p4',
-      title: '[Projekti 4]',
-      room: 'Sallon',
-      image: unsplash('photo-1484101403633-562f891dc89a', 1400),
-      alt: 'Kënd i thjeshtë ndenjjeje me divan',
-      size: 'normal',
-    },
-    {
-      id: 'p5',
-      title: '[Projekti 5]',
-      room: 'Sallon',
-      image: unsplash('photo-1586023492125-27b2c045efd7', 1400),
-      alt: 'Ambient minimalist me kolltuk dhe tepih',
-      size: 'wide',
-    },
-    {
-      id: 'p6',
-      title: '[Projekti 6]',
-      room: 'Sallon',
-      image: unsplash('photo-1513694203232-719a280e022f', 1400),
-      alt: 'Kënd ndenjjeje minimalist me divan të errët',
-      size: 'normal',
-    },
+    project('p1', 'perde-tyl-dhome-gjumi', 'Perde tyl', 'Dhomë gjumi', 'Perde tyl e bardhë në një dhomë gjumi'),
+    project('p2', 'perde-jeshile', 'Perde të trasha dhe tyl', 'Dhomë', 'Perde jeshile kadife me tyl të bardhë'),
+    project('p3', 'roleta-zebra-lokal', 'Roleta zebra', 'Lokal', 'Roleta zebra në një lokal'),
+    project('p4', 'perde-dekorative-tyl', 'Perde dekorative', 'Sallon', 'Perde dekorative kafe me tyl të qëndisur'),
+    project('p5', 'perde-tyl-zyre', 'Perde tyl', 'Zyrë', 'Perde tyl në një zyrë'),
+    project('p6', 'roleta-vertikale-zyre', 'Roleta vertikale', 'Zyrë', 'Roleta vertikale bezhë në një zyrë'),
+    project('p7', 'perde-klase', 'Perde', 'Klasë', 'Perde bezhë dhe të kuqe në një klasë'),
+    project('p8', 'perde-tyl-dhome', 'Perde tyl', 'Dhomë', 'Perde tyl në një dhomë gjumi'),
   ],
 };
 
@@ -348,7 +241,7 @@ export const contactCta = {
   eyebrow: 'Kërko ofertë',
   title: 'Le ta krijojmë së bashku ambientin tënd',
   text: 'Na trego çfarë kërkon – tepih, perde apo një zgjidhje të plotë për dhomën – dhe do të të kontaktojmë.',
-  productOptions: ['Tepih', 'Perde', 'Tjetër'],
+  productOptions: ['Tepih', 'Perde', 'Roleta', 'Jastëk', 'Tjetër'],
 };
 
 export const footer = {
@@ -366,6 +259,7 @@ export const footer = {
       links: [
         { label: 'Inspirim', href: '#inspirim' },
         { label: 'Projekte', href: '#projekte' },
+        { label: 'Rreth nesh', href: 'about.html' },
         { label: 'Pse ne', href: '#pse-vali-home' },
         { label: 'Kontakti', href: '#kontakti' },
       ],

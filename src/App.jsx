@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Categories from './components/Categories';
@@ -10,6 +11,13 @@ import Footer from './components/Footer';
 import FloatingContact from './components/FloatingContact';
 
 export default function App() {
+  // Kur vjen nga një faqe tjetër me lidhje si "index.html#kontakti",
+  // shko te seksioni pasi React të ketë shfaqur përmbajtjen.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, []);
+
   return (
     <>
       <Header />

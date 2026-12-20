@@ -1,0 +1,224 @@
+.products {
+  background: var(--c-white);
+}
+
+.products__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.products__head .section-heading {
+  margin-bottom: 0;
+}
+
+.filter-tabs {
+  display: inline-flex;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  background: var(--c-ivory);
+  border-radius: 99px;
+}
+
+.filter-tabs__btn {
+  padding: 0.6rem 1.25rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  border-radius: 99px;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease);
+}
+
+.filter-tabs__btn:hover {
+  color: var(--c-ink);
+}
+
+.filter-tabs__btn.is-active {
+  color: var(--c-white);
+  background: var(--c-charcoal);
+}
+
+.products__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem);
+}
+
+.products__item {
+  animation: card-in 0.8s var(--ease) both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+
+/* ---------- Karta e produktit ---------- */
+.product-card__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.product-card__image {
+  position: absolute;
+  inset: 0;
+}
+
+.product-card:hover .product-card__image img {
+  transform: scale(1.06);
+}
+
+.product-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 99px;
+}
+
+.product-card__quick {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+  background: rgba(245, 241, 232, 0.95);
+  backdrop-filter: blur(6px);
+  transform: translateY(calc(100% + 1rem));
+  transition: transform 0.55s var(--ease), background 0.3s;
+}
+
+.product-card:hover .product-card__quick,
+.product-card__quick:focus-visible {
+  transform: none;
+}
+
+.product-card__quick:hover {
+  background: var(--c-white);
+}
+
+.product-card__body {
+  padding-top: 1.1rem;
+}
+
+.product-card__meta {
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-taupe);
+}
+
+.product-card__title {
+  margin-top: 0.35rem;
+  font-family: var(--f-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--c-ink);
+}
+
+.product-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--c-line);
+}
+
+.product-card__ask {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--c-line);
+  border-radius: 50%;
+  transition: all 0.4s var(--ease);
+}
+
+.product-card__ask:hover {
+  color: var(--c-white);
+  background: var(--c-charcoal);
+  border-color: var(--c-charcoal);
+}
+
+.product-card__price {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-bronze-dark);
+}
+
+/* Në pajisje me prekje butoni shfaqet gjithmonë */
+@media (hover: none) {
+  .product-card__quick {
+    transform: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  .products__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .products__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .products__grid {
+    gap: 1.5rem 0.75rem;
+  }
+
+  .product-card__title {
+    font-size: 1.25rem;
+  }
+
+  .product-card__quick {
+    display: none;
+  }
+
+  .filter-tabs {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .filter-tabs__btn {
+    flex: 1 0 auto;
+    padding-inline: 0.9rem;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
